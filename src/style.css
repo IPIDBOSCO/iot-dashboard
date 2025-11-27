@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@import 'tailwindcss-primeui';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  background-color: var(--p-surface-0);
+  transition: background-color 0.3s;
+}
