@@ -5,11 +5,12 @@ import Menu from 'primevue/menu';
 import Card from 'primevue/card';
 
 import ToggleTheme from './components/ToggleTheme.vue';
-import MyChart from './components/Chart.vue';
+import MyChart, { type Data } from './components/ChartBar.vue';
 
 import type { MenuItem } from 'primevue/menuitem';
 
 import { ref } from 'vue';
+import { label } from '@primeuix/themes/aura/metergroup';
 
 const menu = ref<typeof Menu>();
 
@@ -35,12 +36,33 @@ const items = ref<MenuItem[]>([
 
 const inputValue = ref<string>('');
 
+const title = 'My App Title';
+
 inputValue.value = '';
 
 const toggleMenu = (event: Event) => {
   // @ts-ignore
   menu.value?.toggle(event);
 }
+
+const dataValues: Data[] = [
+  {
+    labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+    values: [40, 20, 12, 39, 10, 40, 39]
+  },
+  {
+    labels: ['Green', 'Blue', 'Yellow', 'Purple', 'Orange'],
+    values: [12, 19, 3, 5, 2]
+  },
+  {
+    labels: ['Cat', 'Dog', 'Bird', 'Fish'],
+    values: [5, 10, 3, 8]
+  },
+  {
+    labels: ['Ana', 'Luis', 'Carlos', 'Marta'],
+    values: [7, 14, 21, 28]
+  }
+]
 </script>
 
 <template>
@@ -75,10 +97,33 @@ const toggleMenu = (event: Event) => {
         Chart
       </template>
       <template #content>
-        <MyChart />
+        <MyChart :title="'Gráfica 1'" :data="dataValues[0]" />
       </template>
     </Card>
-    <input v-model="inputValue" placeholder="Type something..." class="p-inputtext p-component" />
+    <Card>
+      <template #title>
+        Chart
+      </template>
+      <template #content>
+        <MyChart :title="'Gráfica 2'" :data="dataValues[1]" />
+      </template>
+    </Card>
+    <Card>
+      <template #title>
+        Chart
+      </template>
+      <template #content>
+        <MyChart title="Esto es un texto" :data="dataValues[2]" />
+      </template>
+    </Card>
+    <Card>
+      <template #title>
+        Chart
+      </template>
+      <template #content>
+        <MyChart :title="title" :data="dataValues[3]" />
+      </template>
+    </Card>
   </div>
   {{ inputValue }}
 </template>
